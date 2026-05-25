@@ -1,0 +1,125 @@
+.container {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  background-color: #f5f5f5;
+  padding: 10px;
+  font-family: sans-serif;
+}
+
+.topTabs {
+  display: flex;
+  gap: 5px;
+  margin-bottom: 10px;
+}
+
+.tabButton {
+  padding: 5px 15px;
+  border: 1px solid #ccc;
+  background: #e1e1e1;
+  cursor: pointer;
+  border-radius: 4px 4px 0 0;
+}
+
+.activeTab {
+  background: #007bff;
+  color: white;
+  border-color: #007bff;
+}
+
+.mainContent {
+  display: flex;
+  gap: 15px;
+  flex: 1;
+}
+
+.panel {
+  background: white;
+  border: 1px solid #ddd;
+  padding: 10px;
+  display: flex;
+  flex-direction: column;
+}
+
+.leftPanel {
+  flex: 2;
+}
+
+.rightPanel {
+  flex: 1.5;
+}
+
+.panelTitle {
+  font-size: 13px;
+  font-weight: bold;
+  color: #555;
+  margin-bottom: 10px;
+  border-bottom: 1px solid #eee;
+  padding-bottom: 5px;
+}
+
+.tableWrapper {
+  flex: 1;
+  overflow-y: auto;
+  border: 1px solid #eee;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 12px;
+}
+
+th {
+  background-color: #f9f9f9;
+  border: 1px solid #ddd;
+  padding: 8px;
+  text-align: left;
+}
+
+td {
+  border: 1px solid #eee;
+  padding: 8px;
+}
+
+.iconBar {
+  display: flex;
+  gap: 5px;
+  margin: 10px 0;
+}
+
+.iconBtn {
+  padding: 5px;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  color: white;
+  display: flex;
+  align-items: center;
+}
+
+.blueBtn { background-color: #007bff; }
+.redBtn { background-color: #dc3545; }
+
+.pagination {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 10px;
+  font-size: 12px;
+}
+
+.footer {
+  display: flex;
+  justify-content: flex-end;
+  padding-top: 10px;
+}
+
+.closeBtn {
+  background-color: #007bff;
+  color: white;
+  border: none;
+  padding: 5px 20px;
+  border-radius: 4px;
+  cursor: pointer;
+}

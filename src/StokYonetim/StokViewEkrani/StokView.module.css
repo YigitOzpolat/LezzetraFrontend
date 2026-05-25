@@ -1,0 +1,329 @@
+/* Genel Sayfa ve Kutu Ayarları */
+.pageBackground {
+  background-color: #f3f4f6;
+  min-height: 100vh;
+  padding: 40px 20px;
+  font-family: 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  box-sizing: border-box;
+}
+
+.stokViewContainer {
+  background-color: #ffffff;
+  border-radius: 16px;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.05);
+  max-width: 1300px;
+  margin: 0 auto;
+  overflow: hidden;
+}
+
+/* Başlık Alanı */
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 30px 40px;
+  border-bottom: 2px solid #f3f4f6;
+}
+
+.header h2 {
+  margin: 0;
+  color: #1f2937;
+  font-size: 1.8rem;
+  font-weight: 700;
+}
+
+.badge {
+  background-color: #e0e7ff;
+  color: #4f46e5;
+  padding: 8px 16px;
+  border-radius: 9999px;
+  font-size: 1rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+/* Tablo Ayarları */
+.tableWrapper {
+  padding: 0 20px 20px 20px;
+}
+
+.stokTable {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  margin-top: 10px;
+  font-size: 1.1rem;
+}
+
+.stokTable th {
+  background-color: #ffffff;
+  color: #6b7280;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  padding: 20px 15px;
+  border-bottom: 2px solid #e5e7eb;
+  text-align: left;
+  font-size: 0.95rem;
+}
+
+.stokTable td {
+  padding: 20px 15px;
+  border-bottom: 1px solid #f3f4f6;
+  color: #374151;
+  vertical-align: middle;
+}
+
+.stokTable tr:hover td {
+  background-color: #f9fafb;
+  transition: background-color 0.2s ease;
+}
+
+/* Metin Stilleri */
+.boldText {
+  font-weight: 600;
+  color: #111827;
+  font-size: 1.15rem;
+}
+
+.monoText {
+  font-family: monospace;
+  color: #6b7280;
+  background-color: #f3f4f6;
+  padding: 4px 8px;
+  border-radius: 6px;
+  font-size: 1.05rem;
+}
+
+.descText {
+  color: #4b5563;
+  max-width: 250px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.centerAlign {
+  text-align: center !important;
+}
+
+/* Dairesel Grafik Stilleri */
+.chartWrapper {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 60px;
+  height: 60px;
+}
+
+.svgChart {
+  transform: rotate(-90deg);
+}
+
+.svgChart circle {
+  transition: stroke-dashoffset 1s ease-out;
+}
+
+.chartText {
+  position: absolute;
+  font-size: 1.1rem;
+  font-weight: 700;
+}
+
+.kdvBadge {
+  background-color: #fce7f3;
+  color: #db2777;
+  padding: 6px 12px;
+  border-radius: 8px;
+  font-weight: 600;
+}
+
+/* Butonlar */
+.actionsCell {
+  display: flex;
+  gap: 10px;
+  justify-content: center;
+  align-items: center;
+}
+
+.btn {
+  padding: 10px 18px;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 1rem;
+  font-weight: 600;
+  transition: all 0.2s ease;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.btn:active {
+  transform: scale(0.96);
+}
+
+.btnEdit {
+  background-color: #eff6ff;
+  color: #2563eb;
+}
+
+.btnEdit:hover {
+  background-color: #2563eb;
+  color: #ffffff;
+  box-shadow: 0 4px 12px rgba(37, 99, 235, 0.2);
+}
+
+.btnDetailed {
+  background-color: #ecfdf5;
+  color: #059669;
+}
+
+.btnDetailed:hover {
+  background-color: #059669;
+  color: #ffffff;
+  box-shadow: 0 4px 12px rgba(5, 150, 105, 0.2);
+}
+
+.btnDelete {
+  background-color: #fef2f2;
+  color: #dc2626;
+}
+
+.btnDelete:hover {
+  background-color: #dc2626;
+  color: #ffffff;
+  box-shadow: 0 4px 12px rgba(220, 38, 38, 0.2);
+}
+
+/* Yükleniyor ve Hata Durumları */
+.stateContainer {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  min-height: 50vh;
+  font-size: 1.3rem;
+  color: #4b5563;
+  font-family: sans-serif;
+}
+
+.loader {
+  border: 4px solid #f3f3f3;
+  border-top: 4px solid #3b82f6;
+  border-radius: 50%;
+  width: 50px;
+  height: 50px;
+  animation: spin 1s linear infinite;
+  margin-bottom: 20px;
+}
+
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+.errorText {
+  color: #dc2626;
+  background-color: #fef2f2;
+  padding: 20px 30px;
+  border-radius: 12px;
+  font-weight: 600;
+}
+
+
+/* =========================================
+   MOBİL VE TABLET UYUMU (RESPONSIVE)
+   ========================================= */
+
+@media screen and (max-width: 900px) {
+  .pageBackground {
+    padding: 20px 10px;
+  }
+
+  .stokViewContainer {
+    border-radius: 12px;
+  }
+
+  .header {
+    flex-direction: column;
+    gap: 15px;
+    text-align: center;
+    padding: 20px;
+  }
+
+  .tableWrapper {
+    padding: 10px;
+  }
+
+  /* Tabloyu Kart Tasarımına Dönüştürme */
+  .stokTable, .stokTable tbody, .stokTable tr, .stokTable td {
+    display: block;
+    width: 100%;
+    box-sizing: border-box;
+  }
+
+  .stokTable thead {
+    display: none; /* Mobilde tablo başlıklarını gizle */
+  }
+
+  .stokTable tr {
+    background-color: #fff;
+    border: 1px solid #e5e7eb;
+    border-radius: 12px;
+    margin-bottom: 20px;
+    padding: 5px 15px 15px 15px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.04);
+  }
+
+  /* Hücreleri satır içi hizalama */
+  .stokTable td {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px 0;
+    text-align: right;
+    border-bottom: 1px solid #f3f4f6;
+  }
+
+  .stokTable td:last-child {
+    border-bottom: none;
+  }
+
+  /* JSX içindeki data-label niteliğinden başlıkları çekme */
+  .stokTable td::before {
+    content: attr(data-label);
+    font-weight: 600;
+    color: #6b7280;
+    text-transform: uppercase;
+    font-size: 0.85rem;
+    text-align: left;
+    margin-right: 15px;
+  }
+
+  .descText {
+    max-width: 50%;
+    text-align: right;
+  }
+
+  .centerAlign {
+    text-align: right !important; /* Kart yapısında metinler sağa yaslı olsun */
+  }
+
+  /* Butonlar mobilde yan yana yayılsın */
+  .actionsCell {
+    flex-wrap: wrap;
+    margin-top: 10px;
+  }
+
+  .actionsCell::before {
+    display: none; /* Mobilde işlemler yazısına gerek yok */
+  }
+
+  .actionsCell .btn {
+    flex: 1; /* Butonların genişliği eşit olsun */
+    min-width: 80px;
+    padding: 10px;
+  }
+}

@@ -1,0 +1,104 @@
+.container {
+    display: flex;
+    justify-content: center;
+    padding: 20px;
+}
+
+.formContainer {
+    width: 100%;
+    /* col-md-7'yi taklit eder, ekran boyutuna göre ayarlanabilir */
+    max-width: 700px;
+    background-color: #f8f9fa;
+    padding: 20px;
+    border-radius: 8px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+.inputGroup {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 20px;
+    align-items: center;
+}
+
+.idInput {
+    flex-grow: 1;
+    padding: 8px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+}
+
+.fetchButton {
+    padding: 8px 16px;
+    background-color: #007bff;
+    color: white;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+}
+
+.fetchButton:hover {
+    background-color: #0056b3;
+}
+
+.tableWrapper {
+    margin-top: 20px;
+}
+
+.stokTable {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.stokTable th,
+.stokTable td {
+    border: 1px solid #ddd;
+    padding: 12px;
+    text-align: left;
+}
+
+.stokTable th {
+    background-color: #e9ecef;
+    font-weight: bold;
+}
+
+.stokTable tr:nth-child(even) {
+    background-color: #f2f2f2;
+}
+
+.stokTable tr:hover {
+    background-color: #e2e6ea;
+}
+
+.fiyatInput {
+    width: 100%;
+    padding: 8px;
+    box-sizing: border-box;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+}
+
+.buttonContainer {
+    margin-top: 20px;
+    text-align: right;
+}
+
+.saveButton {
+    background-color: #28a745;
+    color: white;
+    border: none;
+    padding: 12px 24px;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 16px;
+    transition: background-color 0.3s ease;
+}
+
+.saveButton:hover {
+    background-color: #218838;
+}
+
+.error {
+    color: red;
+    margin-top: 10px;
+}

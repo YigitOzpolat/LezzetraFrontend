@@ -1,0 +1,77 @@
+.container {
+  display: flex;
+  flex-direction: column; /* Butonların kesinlikle alt alta sıralanmasını sağlar */
+  gap: 12px;
+  width: 100%;
+  max-width: 450px; /* Butonların aşırı genişlemesini önlemek için ideal genişlik */
+  margin: 0 auto; /* Eğer parent içinde ortalanmak istenirse */
+}
+
+.porsiyonButton {
+  width: 100%; /* Tüm butonların aynı genişlikte (450px sınırında) olmasını sağlar */
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 16px 24px;
+  border: 2px solid #e5e7eb;
+  border-radius: 14px;
+  background-color: #ffffff;
+  color: #374151;
+  cursor: pointer;
+  transition: all 0.25s ease-in-out;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.04);
+  font-family: inherit;
+}
+
+.porsiyonButton:hover {
+  border-color: #3b82f6;
+  background-color: #eff6ff;
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+}
+
+.active {
+  border-color: #3b82f6;
+  background-color: #3b82f6;
+  color: #ffffff;
+  box-shadow: 0 4px 14px rgba(59, 130, 246, 0.3);
+}
+
+.active:hover {
+  transform: none;
+  background-color: #2563eb;
+  border-color: #2563eb;
+}
+
+.porsiyonName {
+  font-size: 1.2rem; /* Font boyutu estetik şekilde büyütüldü */
+  font-weight: 600;
+  letter-spacing: 0.01em;
+}
+
+.price {
+  font-size: 1.25rem; /* Fiyat alanı daha net görünür yapıldı */
+  font-weight: 700;
+  margin-left: 16px;
+  white-space: nowrap; /* Fiyatın ve TL simgesinin kırılmasını önler */
+}
+
+/* Mobil cihazlar için responsive uyumluluk */
+@media (max-width: 480px) {
+  .container {
+    max-width: 100%; /* Mobilde ekran kenarlarına tam uyum sağlar */
+    padding: 0 8px;
+  }
+  
+  .porsiyonButton {
+    padding: 14px 18px;
+  }
+
+  .porsiyonName {
+    font-size: 1.1rem;
+  }
+
+  .price {
+    font-size: 1.15rem;
+  }
+}

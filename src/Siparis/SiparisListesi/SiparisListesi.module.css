@@ -1,0 +1,305 @@
+/* SiparisListesi.module.css */
+
+.container {
+  width: 95%;
+  max-width: 1500px;
+  margin: 40px auto;
+  padding: 35px;
+  background: #ffffff;
+  border-radius: 24px;
+  box-shadow: 0 10px 35px rgba(0, 0, 0, 0.05);
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+}
+
+.headerArea {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 30px;
+  padding-bottom: 20px;
+  border-bottom: 2px solid #f3f4f6;
+}
+
+.headerArea h2 {
+  margin: 0;
+  color: #111827;
+  font-size: 32px;
+  font-weight: 800;
+  letter-spacing: -0.5px;
+}
+
+.orderCount {
+  background: #eff6ff;
+  color: #2563eb;
+  padding: 8px 18px;
+  border-radius: 99px;
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.tableWrapper {
+  width: 100%;
+  overflow-x: auto;
+  border-radius: 16px;
+  box-shadow: 0 0 0 1px #e5e7eb;
+}
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+  background: #ffffff;
+}
+
+.table thead {
+  background: #f9fafb;
+  border-bottom: 2px solid #e5e7eb;
+}
+
+.table th {
+  padding: 20px;
+  color: #374151;
+  font-size: 15px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.7px;
+}
+
+.table td {
+  padding: 22px 20px;
+  color: #1f2937;
+  font-size: 17px;
+  vertical-align: middle;
+  border-bottom: 1px solid #f3f4f6;
+}
+
+.table tbody tr {
+  transition: all 0.2s ease;
+}
+
+.table tbody tr:hover {
+  background: #f8fafc;
+}
+
+/* Hücre Özelleştirmeleri - Daha Büyük */
+.idBadge {
+  background: #f3f4f6;
+  color: #111827;
+  padding: 6px 12px;
+  border-radius: 8px;
+  font-weight: 700;
+  font-size: 15px;
+}
+
+.tableName {
+  color: #111827;
+  font-weight: 700;
+  font-size: 18px;
+}
+
+.salonBadge {
+  color: #4b5563;
+  font-weight: 500;
+  font-size: 16px;
+}
+
+.priceText {
+  font-weight: 700;
+  color: #111827;
+  font-size: 18px;
+}
+
+.discountText {
+  color: #6b7280;
+  font-weight: 600;
+  font-size: 16px;
+}
+
+/* Buton Alanları */
+.actions {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+/* Ortak Modern Buton Stili (Yazılar ve Alan Genişletildi) */
+.actions button {
+  border: none;
+  padding: 12px 20px;
+  border-radius: 12px;
+  font-size: 15px;
+  cursor: pointer;
+  font-weight: 700;
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.04);
+}
+
+.actions button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.1);
+}
+
+.actions button:active {
+  transform: translateY(0);
+}
+
+/* Hazırlanıyor - Amber */
+.btnHazirlaniyor {
+  background: #fffbeb;
+  color: #b45309;
+  border: 1px solid #fde68a !important;
+}
+
+.btnHazirlaniyor:hover {
+  background: #fef3c7;
+}
+
+/* Hazır - Zümrüt Yeşil */
+.btnHazir {
+  background: #ecfdf5;
+  color: #047857;
+  border: 1px solid #a7f3d0 !important;
+}
+
+.btnHazir:hover {
+  background: #d1fae5;
+}
+
+/* Kapatıldı - Gül Kırmızısı */
+.btnKapatildi {
+  background: #fff5f5;
+  color: #be123c;
+  border: 1px solid #fecdd3 !important;
+}
+
+.btnKapatildi:hover {
+  background: #ffe4e6;
+}
+
+/* Hesap Ödeme - İndigo Mavi */
+.btnHesap {
+  background: #4f46e5;
+  color: #ffffff;
+}
+
+.btnHesap:hover {
+  background: #4338ca;
+  box-shadow: 0 6px 20px rgba(79, 70, 229, 0.35) !important;
+}
+
+/* Yükleniyor Alanı */
+.loadingContainer {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  min-height: 400px;
+  gap: 20px;
+  color: #1f2937;
+  font-size: 18px;
+  font-weight: 600;
+}
+
+.spinner {
+  width: 50px;
+  height: 50px;
+  border: 4px solid #f3f4f6;
+  border-top: 4px solid #4f46e5;
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+/* --- RESPONSIVE TASARIM (Mobil ve Tablet Uyumlu Kart Yapısı) --- */
+@media (max-width: 1100px) {
+  /* Klasik tablo yapısını bozup alt alta kart sistemine geçiriyoruz */
+  .table, .table thead, .table tbody, .table th, .table td, .table tr {
+    display: block;
+  }
+
+  .table thead {
+    display: none; /* Mobilde kolon başlıklarını gizle */
+  }
+
+  .table tbody tr {
+    margin-bottom: 25px;
+    border: 1px solid #e5e7eb;
+    border-radius: 16px;
+    padding: 15px;
+    background: #ffffff;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.02);
+  }
+
+  .table td {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px 10px;
+    border-bottom: 1px dashed #f3f4f6;
+    text-align: right;
+    font-size: 16px;
+  }
+
+  .table td:last-child {
+    border-bottom: none;
+    flex-direction: column;
+    align-items: stretch;
+    text-align: center;
+    padding-top: 20px;
+  }
+
+  /* Hücrelerin başına ne olduklarını belirten etiket ekliyoruz */
+  .table td::before {
+    content: attr(data-label);
+    float: left;
+    font-weight: 700;
+    color: #4b5563;
+    text-transform: uppercase;
+    font-size: 14px;
+    letter-spacing: 0.5px;
+  }
+
+  .actions {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    width: 100%;
+  }
+
+  .actions button {
+    width: 100%;
+    padding: 14px; /* Mobilde tıklama alanı büyütüldü */
+    font-size: 16px;
+  }
+}
+
+@media (max-width: 600px) {
+  .container {
+    width: 100%;
+    margin: 0;
+    padding: 15px;
+    border-radius: 0; /* Tam mobil ekran */
+  }
+
+  .headerArea {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+  }
+
+  .headerArea h2 {
+    font-size: 26px;
+  }
+
+  .actions {
+    grid-template-columns: 1fr; /* Küçük ekranlarda butonlar alt alta */
+  }
+}

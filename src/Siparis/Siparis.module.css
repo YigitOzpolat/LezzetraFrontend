@@ -1,0 +1,499 @@
+.container {
+  display: flex;
+  justify-content: space-between;
+  padding: 24px;
+  gap: 24px;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  height: calc(100vh - 120px);
+  box-sizing: border-box;
+}
+
+/* Gruplar Bölümü (Sol Panel Düzeni) */
+.gruplarSolPanel {
+  flex: 0 0 240px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.anaGruplarWrapper {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.kategoriButon {
+  display: block;
+  width: 100%;
+  padding: 16px 20px;
+  background-color: #ffffff;
+  color: #333333;
+  border: 1px solid #e0e0e0;
+  border-radius: 12px;
+  cursor: pointer;
+  text-align: left;
+  font-weight: 700;
+  font-size: 1.15em;
+  transition: all 0.2s ease;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.04);
+}
+
+.kategoriButon:hover {
+  background-color: #f7f9fa;
+  border-color: #b0b0b0;
+  transform: translateY(-1px);
+}
+
+.altGruplar {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding-left: 12px;
+  border-left: 3px solid #e9ecef;
+}
+
+.altKategoriButon {
+  display: block;
+  width: 100%;
+  padding: 12px 16px;
+  background-color: #ffffff;
+  color: #555555;
+  border: 1px solid #e0e0e0;
+  border-radius: 10px;
+  cursor: pointer;
+  text-align: left;
+  font-weight: 600;
+  font-size: 1.05em;
+  transition: all 0.2s ease;
+}
+
+.altKategoriButon:hover {
+  background-color: #f8f9fa;
+  border-color: #cbd5e1;
+}
+
+/* Aktif Kategori ve Alt Kategori Durumu */
+.kategoriButon.active,
+.altKategoriButon.active {
+  background: linear-gradient(135deg, #007bff, #0056b3);
+  color: white;
+  border-color: transparent;
+  box-shadow: 0 4px 12px rgba(0, 123, 255, 0.3);
+}
+
+/* Ana Bölümler */
+.urunListesiContainer,
+.sepetContainer {
+  background-color: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 16px;
+  padding: 24px;
+  overflow-y: auto;
+  box-sizing: border-box;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.03);
+}
+
+.urunListesiContainer h2,
+.sepetContainer h2 {
+  font-size: 1.5em;
+  margin-top: 0;
+  margin-bottom: 20px;
+  color: #1e293b;
+  font-weight: 700;
+  border-bottom: 2px solid #f1f5f9;
+  padding-bottom: 12px;
+}
+
+.urunListesiContainer {
+  flex: 2;
+  min-width: 450px;
+  display: flex;
+  flex-direction: column;
+}
+
+.sepetContainer {
+  flex: 1;
+  min-width: 340px;
+  max-width: 400px;
+  background-color: #f8fafc; /* Sepet arka planını hafif kırarak derinliği artırdık */
+}
+
+/* Ürün Listesi Formatı */
+.urunListesi {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+  flex-grow: 1;
+  align-content: flex-start;
+}
+
+.urunCard {
+  background-color: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 14px;
+  padding: 16px;
+  text-align: center;
+  cursor: pointer;
+  width: calc(33.333% - 14px);
+  height: calc(48% - 10px);
+  box-sizing: border-box;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.04);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  transition: all 0.2s ease;
+}
+
+.urunCard:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+  border-color: #cbd5e1;
+}
+
+.urunCard h3 {
+  font-size: 1.25em;
+  margin: 0 0 6px 0;
+  color: #334155;
+  font-weight: 700;
+}
+
+ 
+
+/* Fotoğrafların yerini tam doldurmasını sağlayan kapsayıcı */
+.urunGorselKapsayici {
+  flex-grow: 1;
+  width: 100%;
+  min-height: 100px;
+  position: relative;
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.porsiyonImage {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.3s ease;
+}
+
+.urunCard:hover .porsiyonImage {
+  transform: scale(1.04);
+}
+
+/* Porsiyon Seçimi Bölümü */
+.porsiyonSecimContainer {
+  display: flex;
+  flex-direction: column;
+  flex-grow: 1;
+}
+
+.porsiyonSecimContainer h3 {
+  font-size: 1.2em;
+  color: #475569;
+}
+
+.porsiyonCard {
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  padding: 18px;
+  margin-bottom: 12px;
+  cursor: pointer;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 1.15em;
+  font-weight: 600;
+  transition: background-color 0.2s;
+}
+
+.porsiyonCard:hover {
+  background-color: #f8fafc;
+  border-color: #cbd5e1;
+}
+
+/* Not Alanı */
+.notAlani {
+  margin-top: 24px;
+}
+
+.notAlani h3 {
+  font-size: 1.15em;
+  margin: 0 0 8px 0;
+  color: #334155;
+}
+
+.notAlani textarea {
+  width: 100%;
+  box-sizing: border-box;
+  resize: vertical;
+  min-height: 90px;
+  border-radius: 10px;
+  border: 1px solid #cbd5e1;
+  padding: 12px;
+  font-family: inherit;
+  font-size: 1.1em;
+}
+
+.geriButon {
+  margin-top: auto;
+  padding: 14px;
+  background-color: #ef4444;
+  color: white;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+  font-size: 1.1em;
+  font-weight: 600;
+}
+
+/* Sepet Bölümü */
+.sepetList {
+  list-style-type: none;
+  padding: 4px; /* Gölgelerin kesilmemesi için hafif iç boşluk */
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px; /* Düz çizgi yerine kartlar arası modern boşluk */
+}
+
+.sepetItem {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background-color: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  padding: 12px 16px;
+  font-size: 1.15em;
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05),
+              0 2px 4px -1px rgba(0, 0, 0, 0.03);
+  transition: all 0.2s ease-in-out;
+
+  position: relative; /* EKLE */
+}
+
+.sepetItem:hover {
+  transform: translateY(-2px); /* Üzerine gelindiğinde hafif yukarı kalkma efekti */
+  box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.08), 0 4px 6px -2px rgba(0, 0, 0, 0.04); /* Hover durumunda belirginleşen gölge */
+  border-color: #cbd5e1;
+}
+
+.sepetUrunBilgi {
+  flex-grow: 1;
+  display: flex;
+  flex-direction: column;
+  max-width: 45%;
+}
+
+.urunAd {
+  font-size: 1.05em;
+  font-weight: 700;
+  color: #1e293b;
+}
+
+.urunNot {
+  font-size: 0.90em;
+  color: #64748b;
+  font-style: italic;
+  margin-top: 4px;
+}
+
+.adetKontrol {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  margin: 0 10px;
+}
+
+.adetKontrol button {
+  width: 36px; /* Buton boyutları aşırı kaba durmaması için hafif küçültüldü */
+  height: 36px;
+  color: white;
+  border: none;
+  border-radius: 50%;
+  cursor: pointer;
+  font-weight: bold;
+  font-size: 1.1em;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1); /* Buton içi hafif derinlik gölgesi */
+  transition: transform 0.1s ease, opacity 0.2s;
+}
+
+.adetKontrol button:hover {
+  transform: scale(1.05);
+  opacity: 0.9;
+}
+
+.adetKontrol span {
+  font-size: 1.1em;
+  font-weight: 700;
+  color: #1e293b;
+}
+
+/* DIKEY HIZALAMA CSS ALANLARI */
+.urunFiyat {
+  min-width: 90px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  justify-content: center;
+  gap: 2px;
+}
+
+.urunFiyatMiktar {
+  font-size: 0.85em;
+  font-weight: 600;
+  color: #64748b;
+}
+
+.urunFiyatTutar {
+  font-size: 1.1em;
+  font-weight: 700;
+  color: #1e293b;
+}
+
+.silButon {
+  position: absolute;
+  top: -10px;
+  right: -10px;
+
+  width: 30px;
+  height: 30px;
+
+  background-color: #ef4444;
+  color: white;
+
+  border: 3px solid white;
+  border-radius: 50%;
+
+  cursor: pointer;
+  font-weight: bold;
+  font-size: 0.9em;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  transition: all 0.2s;
+  box-shadow: 0 4px 10px rgba(239, 68, 68, 0.35);
+
+  z-index: 5;
+}
+
+.silButon:hover {
+  transform: scale(1.1);
+  background-color: #dc2626;
+}
+
+/* Sepet Özet Alanı */
+.sepetOzetAlani {
+  margin-top: 24px;
+  border-top: 2px solid #e2e8f0;
+  padding-top: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.toplamMiktar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 1.15em;
+  color: #475569;
+}
+
+.toplamMiktar strong {
+  color: #0f172a;
+  font-weight: 700;
+}
+
+.toplamFiyat {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 1.3em;
+  color: #1e293b;
+}
+
+.toplamFiyat strong {
+  color: #2563eb;
+  font-weight: 800;
+}
+
+.siparisVerButon {
+  width: 100%;
+  margin-top: 20px;
+  padding: 16px;
+  background: linear-gradient(135deg, #22c55e, #16a34a);
+  color: white;
+  border: none;
+  border-radius: 12px;
+  cursor: pointer;
+  font-size: 1.2em;
+  font-weight: 700;
+  box-shadow: 0 4px 12px rgba(22, 163, 74, 0.2);
+  transition: all 0.2s;
+}
+
+.siparisVerButon:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 6px 16px rgba(22, 163, 74, 0.3);
+}
+
+/* Salon ve Masa Bilgileri Üst Barı */
+.masaBilgileriSatiri {
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+  padding: 18px;
+  background-color: #ffffff;
+  border-radius: 14px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.03);
+  margin: 24px 24px 0 24px;
+  border: 1px solid #e2e8f0;
+}
+
+.bilgiKutusu {
+  text-align: center;
+  flex: 1;
+  padding: 0 16px;
+  border-right: 1px solid #e2e8f0;
+}
+
+.bilgiKutusu:last-child {
+  border-right: none;
+}
+
+.bilgiEtiketi {
+  display: block;
+  font-size: 0.95em;
+  color: #64748b;
+  font-weight: 700;
+  text-transform: uppercase;
+  margin-bottom: 6px;
+  letter-spacing: 0.5px;
+}
+
+.bilgiDegeri {
+  display: block;
+  font-size: 1.35em;
+  color: #0f172a;
+  font-weight: 700;
+}
+
+/* Bilgi Uyarı Yazıları */
+.bosUrunUyarisi, .bosSepetUyarisi {
+  font-size: 1.15em;
+  color: #94a3b8;
+  text-align: center;
+  margin-top: 20px;
+  width: 100%;
+}

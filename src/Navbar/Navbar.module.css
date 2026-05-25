@@ -1,0 +1,325 @@
+/* ----------------- Admin Container ----------------- */
+.admin-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
+}
+
+.btn-group {
+  display: flex;
+  gap: 10px;
+}
+
+.add-btn,
+.remove-btn {
+  width: 120px;
+  height: 40px;
+  border: none;
+  border-radius: 8px;
+  font-size: 16px;
+  cursor: pointer;
+  color: white;
+  transition: background 0.3s, transform 0.2s;
+}
+
+.add-btn {
+  background-color: #9c27b0; /* mor ton */
+}
+.add-btn:hover {
+  background-color: #7b1fa2;
+  transform: scale(1.05);
+}
+
+.remove-btn {
+  background-color: #f44336;
+}
+.remove-btn:hover {
+  background-color: #d32f2f;
+  transform: scale(1.05);
+}
+
+.salon-bar {
+  width: 80%;
+  min-height: 60px;
+  border: 2px dashed #aaa;
+  border-radius: 10px;
+  display: flex;
+  overflow: hidden;
+}
+
+.salon-item {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-right: 1px solid #ddd;
+  background-color: #7b1fa2;
+  color: white;
+  font-weight: bold;
+  cursor: pointer;
+  transition: background 0.2s, transform 0.2s;
+}
+
+.salon-item:hover {
+  background-color: #9c27b0;
+  transform: scale(1.05);
+}
+
+.salon-item:last-child {
+  border-right: none;
+}
+
+/* ----------------- Navbar ----------------- */
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 20px;
+  background: linear-gradient(135deg, #007bff, #0056b3);
+  color: #fff;
+  height: 72px; /* artırıldı */
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+}
+
+.logo {
+  font-size: 1.8rem;
+  font-weight: bold;
+  color: #fff;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+.navLinks {
+  display: flex;
+  gap: 25px;
+}
+
+.navLinks a {
+  text-decoration: none;
+  color: #fff;
+  font-weight: 500;
+  transition: all 0.3s;
+  padding: 8px 13px;
+  border-radius: 6px;
+  font-size:24px;
+  font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+}
+
+.navLinks a:hover {
+  background-color: rgba(255,255,255,0.2);
+}
+
+/* Hamburger Menü (Mobil) */
+.hamburger {
+  display: none;
+  flex-direction: column;
+  cursor: pointer;
+  gap: 6px;
+}
+
+.bar {
+  width: 28px;
+  height: 3px;
+  background-color: #fff;
+  transition: all 0.3s;
+}
+
+/* Mobil Görünüm */
+@media (max-width: 768px) {
+  .navLinks {
+    position: absolute;
+    top: 90px; /* navbar height */
+    left: 0;
+    width: 100%;
+    flex-direction: column;
+    background: #ab47bc;
+    overflow: hidden;
+    max-height: 0;
+    transition: max-height 0.3s ease-out;
+  }
+
+  .navLinks.active {
+    max-height: 400px;
+    transition: max-height 0.5s ease-in;
+  }
+
+  .hamburger {
+    display: flex;
+  }
+
+  .navLinks a {
+    padding: 15px 20px;
+    border-top: 1px solid rgba(255,255,255,0.3);
+  }
+}
+
+/* ----------------- Dropdown ----------------- */
+.dropdownContainer {
+  position: relative;
+  display: inline-block;
+}
+.dropdownItemLink {
+   
+  font-size: x-small;
+}
+.dropdownBtn {
+  background-color: transparent;
+  color: #fff;
+  border: 2px solid #fff;
+  padding: 10px 15px;
+  border-radius: 8px;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;  
+}
+.username {
+  justify-content: center;
+  align-items: center;
+  margin-top: 10px;
+}
+.dropdown {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  background-color: #fff;
+  border-radius: 8px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+  display: flex;
+  flex-direction: column;
+  min-width: 160px;
+  z-index: 100;
+  margin-right: 15px;
+}
+
+.subDropdown {
+  position: absolute;
+  top: 0;
+  left: 100%;
+  background-color: #fff;
+  padding: 10px;
+  border-radius: 8px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+  white-space: nowrap;
+  display: flex;
+  flex-direction: column;
+  z-index: 101;
+}
+
+.dropdown a,
+.dropdown button,
+.subDropdown a,
+.subDropdown button {
+  display: block;
+  padding: 10px 15px;
+  text-align: left;
+  text-decoration: none;
+  color: #333;
+  background: none;
+  border: none;
+  cursor: pointer;
+  transition: background 0.2s;
+  border-radius: 5px;
+}
+
+.dropdown a:hover,
+.dropdown button:hover,
+.subDropdown a:hover,
+.subDropdown button:hover {
+  background-color: #f3e5f5; /* açık mor hover */
+}
+
+/* ----------------- Popup ----------------- */
+.popupOverlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(106,27,154,0.5); /* mor ton transparan */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 200;
+  animation: fadeIn 0.3s ease-in-out;
+}
+
+@keyframes fadeIn {
+  from {opacity: 0;}
+  to {opacity: 1;}
+}
+
+.popup {
+  background-color: #fff;
+  padding: 30px 25px;
+  border-radius: 15px;
+  min-width: 350px;
+  text-align: center;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+  transform: scale(0.8);
+  animation: popupIn 0.3s forwards;
+}
+
+@keyframes popupIn {
+  to {transform: scale(1);}
+}
+
+.popup h2 {
+  margin-bottom: 20px;
+  color: #6a1b9a; /* mor başlık */
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+.row {
+  margin-bottom: 15px;
+}
+
+.row input {
+  width: 100%;
+  padding: 10px 12px;
+  padding-right: 5px;
+  border-radius: 8px;
+  border: 1px solid #ccc;
+  outline: none;
+  font-size: 16px;
+  transition: border 0.3s, box-shadow 0.3s;
+}
+
+.row input:focus {
+  border-color: #6a1b9a;
+  box-shadow: 0 0 5px rgba(106,27,154,0.5);
+}
+
+.popup button {
+  padding: 10px 20px;
+  margin: 5px;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 16px;
+  transition: all 0.2s;
+}
+
+.popup button:first-of-type {
+  background-color: #6a1b9a;
+  color: white;
+}
+
+.popup button:first-of-type:hover {
+  background-color: #4a0072;
+}
+
+.popup button:last-of-type {
+  background-color: #ccc;
+}
+
+.popup button:last-of-type:hover {
+  background-color: #999;
+}

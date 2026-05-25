@@ -1,0 +1,235 @@
+/* Genel Ayarlar */
+.mainContainer {
+  font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; /* Kurumsal hava için */
+  background-color: #f4f7f6;
+  min-height: 100vh;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+}
+
+/* Sekme Menüsü */
+.tabHeader {
+  display: flex;
+  gap: 5px;
+  margin-bottom: 15px;
+  border-bottom: 1px solid #ddd;
+  padding-bottom: 10px;
+}
+
+.tabBtn {
+  padding: 8px 16px;
+  background-color: #eee;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 13px;
+  transition: all 0.2s;
+}
+
+.tabBtn:hover {
+  background-color: #e0e0e0;
+}
+
+.activeTab {
+  background-color: #fff;
+  border-bottom-color: #fff;
+  font-weight: bold;
+  color: #0056b3;
+}
+
+/* Ana İçerik Düzeni (Flexbox) */
+.contentWrapper {
+  display: flex;
+  gap: 20px;
+  flex: 1; /* Kalan boşluğu doldur */
+}
+
+/* Paneller */
+.panel {
+  background: #fff;
+  border: 1px solid #e0e0e0;
+  border-radius: 8px;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+  position: relative; /* Geliştirici notları için */
+  overflow: hidden;
+}
+
+.leftPanel {
+  flex: 1.2; /* Sol panel biraz daha geniş */
+}
+
+.rightPanelWrapper {
+  flex: 2;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+/* Panel Başlığı */
+.panelHeader {
+  background-color: #f8f9fa;
+  padding: 10px 15px;
+  border-bottom: 1px solid #e0e0e0;
+  font-weight: 600;
+  color: #333;
+  font-size: 14px;
+}
+
+/* Tablo Yapısı */
+.tableContainer {
+  flex: 1;
+  overflow-y: auto; /* Dikey scroll */
+  border-bottom: 1px solid #e0e0e0;
+}
+
+.customTable {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+}
+
+.customTable thead th {
+  position: sticky; /* Başlık sabit kalsın */
+  top: 0;
+  background-color: #fff;
+  text-align: left;
+  padding: 10px 15px;
+  color: #666;
+  font-weight: 600;
+  border-bottom: 2px solid #eee;
+  z-index: 1;
+}
+
+.customTable tbody td {
+  padding: 8px 15px;
+  border-bottom: 1px solid #eee;
+  color: #444;
+  vertical-align: middle;
+}
+
+.customTable tbody tr:hover {
+  background-color: #fbfbfb;
+}
+
+/* Kod Fontu (Yetki Adları için) */
+.codeFont {
+  font-family: 'Consolas', 'Monaco', monospace;
+  color: #c41e3a;
+  background-color: #fdf2f4;
+  padding: 2px 5px;
+  border-radius: 4px;
+  font-size: 12px;
+}
+
+/* Seçilebilir Tablo (Roller) */
+.selectableTable tbody tr {
+  cursor: pointer;
+}
+
+.selectedRow {
+  background-color: #e8f0fe !important; /* Hafif mavi */
+  color: #1967d2;
+  font-weight: 600;
+}
+
+/* Panel Footer ve Butonlar */
+.panelFooter {
+  padding: 10px 15px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background-color: #fff;
+}
+
+.crudActions {
+  display: flex;
+  gap: 5px;
+}
+
+.iconBtn {
+  border: 1px solid #ccc;
+  background: #fff;
+  border-radius: 4px;
+  padding: 6px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s;
+}
+
+.iconBtn:hover { box-shadow: 0 1px 3px rgba(0,0,0,0.1); }
+
+.add { color: #28a745; border-color: #28a745; }
+.add:hover { background-color: #f0fff4; }
+
+.edit { color: #007bff; border-color: #007bff; }
+.edit:hover { background-color: #f0f7ff; }
+
+.delete { color: #dc3545; border-color: #dc3545; }
+.delete:hover { background-color: #fff5f5; }
+
+/* Tablo İçi İşlem Butonları */
+.actionBtnRow {
+  background: none; border: none; color: #007bff; cursor: pointer; padding: 0;
+}
+.actionBtnRowDelete {
+  background: none; border: none; color: #dc3545; cursor: pointer; padding: 0;
+}
+
+/* Ana Butonlar */
+.primaryBtn {
+  background-color: #007bff;
+  color: white;
+  border: none;
+  padding: 8px 16px;
+  border-radius: 4px;
+  font-size: 13px;
+  cursor: pointer;
+  font-weight: 600;
+}
+.primaryBtn:hover { background-color: #0069d9; }
+
+/* Ekran Altı */
+.screenFooter {
+  margin-top: 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-top: 10px;
+  border-top: 1px solid #ddd;
+}
+
+.closeBtn {
+  background-color: #dc3545;
+  color: white;
+  border: none;
+  padding: 8px 20px;
+  border-radius: 4px;
+  cursor: pointer;
+  font-weight: bold;
+}
+
+.activateWindows {
+    color: #aaa;
+    font-size: 12px;
+}
+
+/* Görseldeki Kırmızı El Yazısı Notları için Stil */
+.devNote {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%) rotate(-15deg);
+  font-family: 'Comic Sans MS', cursive, sans-serif; /* El yazısı efekti */
+  color: rgba(255, 0, 0, 0.2); /* Çok şeffaf kırmızı */
+  font-size: 3rem;
+  font-weight: bold;
+  pointer-events: none; /* Tıklamayı engelle */
+  white-space: nowrap;
+  z-index: 0;
+}

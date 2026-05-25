@@ -1,0 +1,361 @@
+/* MainPage.module.css */
+
+/* --- Renk Paleti ve Temel Stiller --- */
+:root {
+  --primary-purple: #6a0dad; /* Koyu Mor */
+  --light-purple: #9b59b6; /* Açık Mor */
+  --off-white: #f5f5f5; /* Çok Açık Gri */
+  --white: #ffffff; /* Beyaz */
+  --text-dark: #333333; /* Koyu Gri Metin */
+  --text-light: #666666; /* Açık Gri Metin */
+  --accent-blue: #4a90e2; /* Vurgu Rengi (isteğe bağlı) */
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  font-family: 'Poppins', sans-serif; /* Google Fonts'tan Poppins kullanılabilir */
+  color: var(--text-dark);
+  background-color: var(--off-white);
+  line-height: 1.6;
+}
+
+.mainContainer {
+  width: 100%;
+  overflow-x: hidden; /* Yatay kaydırmayı engelle */
+}
+
+/* --- Genel Bölüm Başlıkları --- */
+.sectionTitle {
+  font-size: 2.5rem;
+  color: var(--primary-purple);
+  text-align: center;
+  margin-bottom: 3rem;
+  position: relative;
+  padding-bottom: 10px;
+}
+
+.sectionTitle::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  transform: translateX(-50%);
+  width: 80px;
+  height: 4px;
+  background-color: var(--light-purple);
+  border-radius: 2px;
+}
+
+/* --- Hero Section --- */
+.heroSection {
+  background: linear-gradient(135deg, var(--primary-purple), var(--light-purple));
+  color: var(--white);
+  display: flex;
+  flex-direction: column; /* Mobil için dikey */
+  align-items: center;
+  justify-content: center;
+  padding: 80px 5%;
+  min-height: 70vh;
+  gap: 40px;
+}
+
+@media (min-width: 768px) {
+  .heroSection {
+    flex-direction: row; /* Masaüstü için yatay */
+    justify-content: space-around;
+  }
+}
+
+.heroContent {
+  max-width: 600px;
+  text-align: center; /* Mobil için */
+}
+
+@media (min-width: 768px) {
+  .heroContent {
+    text-align: left;
+  }
+}
+
+.heroTitle {
+  font-size: 3.5rem;
+  margin-bottom: 20px;
+  line-height: 1.2;
+}
+
+.heroSubtitle {
+  font-size: 1.3rem;
+  margin-bottom: 40px;
+  opacity: 0.9;
+}
+
+.heroButtons {
+  display: flex;
+  gap: 20px;
+  justify-content: center; /* Mobil için */
+}
+
+@media (min-width: 768px) {
+  .heroButtons {
+    justify-content: flex-start;
+  }
+}
+
+.heroImage {
+  flex-shrink: 0;
+  height: 200px;
+  width: 500px;
+}
+
+.heroImage img {
+  max-width: 100%;
+  height: auto;
+  border-radius: 15px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+}
+
+/* --- Genel Buton Stilleri --- */
+.button {
+  padding: 15px 30px;
+  border-radius: 8px;
+  text-decoration: none;
+  font-weight: 600;
+  transition: all 0.3s ease;
+  font-size: 1.1rem;
+}
+
+.primaryButton {
+  background-color: var(--white);
+  color: var(--primary-purple);
+  border: 2px solid var(--white);
+}
+
+.primaryButton:hover {
+  background-color: transparent;
+  color: var(--white);
+  transform: translateY(-3px);
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+}
+
+.secondaryButton {
+  background-color: transparent;
+  color: var(--white);
+  border: 2px solid var(--white);
+}
+
+.secondaryButton:hover {
+  background-color: var(--white);
+  color: var(--primary-purple);
+  transform: translateY(-3px);
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+}
+
+/* --- Features Section --- */
+.featuresSection {
+  padding: 80px 5%;
+  background-color: var(--white);
+}
+
+.featureGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 30px;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.featureCard {
+  background-color: var(--off-white);
+  padding: 30px;
+  border-radius: 12px;
+  text-align: center;
+  box-shadow: 0 5px 20px rgba(0, 0, 0, 0.05);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.featureCard:hover {
+  transform: translateY(-10px);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+}
+
+.featureCard .icon {
+  font-size: 3.5rem;
+  color: var(--light-purple);
+  margin-bottom: 20px;
+}
+
+.featureCard h3 {
+  font-size: 1.5rem;
+  color: var(--primary-purple);
+  margin-bottom: 15px;
+}
+
+.featureCard p {
+  font-size: 1rem;
+  color: var(--text-light);
+}
+
+/* --- Testimonials Section --- */
+.testimonialsSection {
+  padding: 80px 5%;
+  background-color: var(--off-white);
+}
+
+.testimonialCarousel {
+  display: flex;
+  flex-wrap: wrap; /* Küçük ekranlarda alta geçsin */
+  justify-content: center;
+  gap: 30px;
+  max-width: 1000px;
+  margin: 0 auto;
+}
+
+.testimonialCard {
+  background-color: var(--white);
+  padding: 30px;
+  border-radius: 12px;
+  box-shadow: 0 5px 20px rgba(0, 0, 0, 0.05);
+  max-width: 450px;
+  flex: 1; /* Esnekliği koru */
+  min-width: 300px; /* Minimum genişlik */
+  text-align: center;
+}
+
+.testimonialCard p {
+  font-style: italic;
+  font-size: 1.1rem;
+  color: var(--text-dark);
+  margin-bottom: 20px;
+}
+
+.testimonialCard h4 {
+  color: var(--primary-purple);
+  margin-bottom: 5px;
+}
+
+.testimonialCard span {
+  font-size: 0.9rem;
+  color: var(--text-light);
+}
+
+/* --- CTA Section --- */
+.ctaSection {
+  background: linear-gradient(45deg, var(--light-purple), var(--primary-purple));
+  color: var(--white);
+  padding: 80px 5%;
+  text-align: center;
+}
+
+.ctaTitle {
+  font-size: 3rem;
+  margin-bottom: 20px;
+}
+
+.ctaSubtitle {
+  font-size: 1.4rem;
+  margin-bottom: 40px;
+  opacity: 0.9;
+}
+
+/* CTA butonunun rengini beyaz yapıyoruz */
+.ctaSection .primaryButton {
+  background-color: var(--white);
+  color: var(--primary-purple);
+  border-color: var(--white);
+}
+
+.ctaSection .primaryButton:hover {
+  background-color: transparent;
+  color: var(--white);
+}
+
+
+/* --- Duyarlılık (Responsive) Ayarları --- */
+@media (max-width: 1024px) {
+  .heroTitle {
+    font-size: 3rem;
+  }
+  .heroSubtitle {
+    font-size: 1.1rem;
+  }
+  .sectionTitle {
+    font-size: 2rem;
+  }
+  .ctaTitle {
+    font-size: 2.5rem;
+  }
+  .ctaSubtitle {
+    font-size: 1.2rem;
+  }
+}
+
+@media (max-width: 768px) {
+  .heroSection {
+    flex-direction: column;
+    text-align: center;
+  }
+  .heroContent, .heroButtons {
+    text-align: center;
+    justify-content: center;
+  }
+  .heroTitle {
+    font-size: 2.5rem;
+  }
+  .heroSubtitle {
+    font-size: 1rem;
+  }
+  .heroButtons {
+    flex-direction: column;
+    gap: 15px;
+  }
+  .button {
+    width: 80%; /* Mobil butonları daha geniş */
+    margin: 0 auto;
+  }
+  .sectionTitle {
+    font-size: 1.8rem;
+  }
+  .featureCard {
+    padding: 25px;
+  }
+  .testimonialCard {
+    max-width: 100%;
+  }
+  .ctaTitle {
+    font-size: 2rem;
+  }
+  .ctaSubtitle {
+    font-size: 1.1rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .heroSection, .featuresSection, .testimonialsSection, .ctaSection {
+    padding: 50px 3%;
+  }
+  .heroTitle {
+    font-size: 2rem;
+  }
+  .heroSubtitle {
+    font-size: 0.9rem;
+  }
+  .sectionTitle {
+    font-size: 1.6rem;
+  }
+  .featureCard h3 {
+    font-size: 1.3rem;
+  }
+  .testimonialCard p {
+    font-size: 1rem;
+  }
+  .ctaTitle {
+    font-size: 1.8rem;
+  }
+  .ctaSubtitle {
+    font-size: 1rem;
+  }
+}
